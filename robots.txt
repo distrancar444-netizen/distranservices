@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://distrancar444-netizen.github.io/distranservices/sitemap.xml
