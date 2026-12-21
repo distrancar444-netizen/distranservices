@@ -14,7 +14,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..700&display=swap">
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{overflow-x:hidden}
 body{margin:0;background:#02060f;color:#fff;font-family:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
@@ -23,11 +24,22 @@ img{max-width:100%;display:block}
 
 /* Hero */
 .hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;
-  background:linear-gradient(180deg,rgba(2,6,15,.55) 0%,rgba(2,6,15,.35) 40%,rgba(2,6,15,.92) 100%),
-             radial-gradient(900px 500px at 15% 80%,rgba(58,31,92,.45) 0%,transparent 60%)}
+.mesh{position:absolute;right:-220px;top:-220px;width:950px;height:950px;z-index:0;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(110,168,255,.32),transparent 70%),radial-gradient(closest-side at 70% 62%,rgba(180,140,255,.28),transparent 70%);filter:blur(30px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-60px,50px) scale(1.06)}}
+.gridbg{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(circle at 72% 30%,#000,transparent 70%);mask-image:radial-gradient(circle at 72% 30%,#000,transparent 70%)}
 .hero > *{position:relative;z-index:2}
+.hero > .mesh,.hero > .gridbg{position:absolute;z-index:0}
+.badge{max-width:100%}.badge u{flex:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}
+.stack{position:relative;height:470px}
+.card{position:absolute;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 90px rgba(0,0,0,.6);background:#0d111b;transition:transform .4s}
+.card img{width:100%}
+.card span{position:absolute;left:12px;bottom:12px;background:rgba(5,7,13,.8);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600}
+.c1{width:78%;top:0;right:0;transform:rotate(2deg)}
+.c2{width:60%;top:36%;left:0;transform:rotate(-4deg)}
+.c3{width:50%;top:62%;right:6%;transform:rotate(3deg)}
+.stack:hover .c1{transform:rotate(0) translateY(-6px)}.stack:hover .c2{transform:rotate(-2deg) translateX(-6px)}.stack:hover .c3{transform:rotate(1deg) translateY(6px)}
 .bar{display:flex;align-items:center;gap:26px;padding-top:24px;padding-bottom:24px;font-size:14px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.18em}
 .brand svg{width:23px;height:17px;fill:#fff}
@@ -42,6 +54,7 @@ img{max-width:100%;display:block}
 .badge{display:inline-flex;gap:9px;align-items:center;width:max-content;border:1px solid rgba(255,255,255,.22);
   background:rgba(255,255,255,.08);backdrop-filter:blur(6px);border-radius:99px;padding:8px 15px;font-size:13px}
 .badge i{background:#d52b1e;border-radius:4px;width:18px;height:18px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.badge u{width:8px;height:8px;border-radius:50%;background:#35d07f;box-shadow:0 0 10px #35d07f}
 h1{font-size:clamp(40px,6vw,68px);line-height:1.05;margin:22px 0 18px;font-weight:600;max-width:860px;letter-spacing:-.02em}
 h1 em{font-style:normal;background:linear-gradient(90deg,#7cc4ff,#c9a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{color:#c5cdd9;font-size:clamp(16px,1.6vw,19px);max-width:640px;line-height:1.6;margin:0}
@@ -68,13 +81,14 @@ h2{font-size:clamp(30px,4vw,44px);margin:10px 0 40px;letter-spacing:-.01em;font-
 .tag{font-size:12px;border-radius:99px;padding:4px 10px;background:rgba(124,196,255,.15);color:#a9d8ff}
 .pc p{color:#b9c2d0;line-height:1.6;margin:16px 0}
 .go{font-weight:600;margin-top:auto}
-.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.svc .s{grid-column:span 2}.svc .s.big{grid-column:span 4;position:relative;overflow:hidden}.svc .s.big::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;background:radial-gradient(closest-side,rgba(180,140,255,.32),transparent)}
 .s{border-radius:22px;padding:26px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
 .s .ic{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#2b5fa3,#5b3a8f);display:grid;place-items:center}
 .s .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .s h3{margin:16px 0 8px;font-size:18px;font-weight:600}
 .s p{margin:0;color:#b9c2d0;font-size:14.5px;line-height:1.55}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .st{padding:8px 26px 8px;border-left:2px solid #7cc4ff}
 .st b{color:#7cc4ff;font-size:14px}
 .st h3{margin:8px 0;font-size:20px;font-weight:600}
@@ -97,15 +111,16 @@ dialog .x{float:right;background:rgba(255,255,255,.1);border:0;color:#fff;border
 /* Apparition */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .rv.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn,.pc{transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.mesh{animation:none}.rv{opacity:1;transform:none;transition:none}.btn,.pc{transition:none}html{scroll-behavior:auto}}
 
-@media (max-width:900px){.svc{grid-template-columns:1fr 1fr}.projs{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.svc{grid-template-columns:1fr 1fr}.svc .s,.svc .s.big{grid-column:span 1}.projs{grid-template-columns:1fr 1fr}.hgrid{grid-template-columns:minmax(0,1fr)}.stack{height:380px;max-width:560px}.steps{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){
   .wrap{padding:0 20px}
   .bar nav{display:none}
   .bar{gap:12px}
   .pill{display:none}
   .projs,.svc,.steps{grid-template-columns:1fr}
+  .stack{height:300px}
   .stats{gap:28px}
   .ctas .btn{width:100%;justify-content:center}
   section{padding:70px 0}
@@ -116,9 +131,7 @@ dialog .x{float:right;background:rgba(255,255,255,.1);border:0;color:#fff;border
 <body>
 
 <header class="hero" id="top">
-  <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"
-    poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/130837c4-0244-4f37-9c61-8d801d93fd29.jpg"
-    src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260912_104303_0c6d60b2-9353-408e-9449-585108a22fb5.mp4"></video>
+  <div class="mesh" aria-hidden="true"></div><div class="gridbg" aria-hidden="true"></div>
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="DistranServices">
       <svg viewBox="0 0 23 17" aria-hidden="true"><path d="M8.15 0.9 L4.55 0.9 L0.5 9.3 L4.1 9.3 Z"/><path d="M17.0 0 L13.4 0 L6.15 16.4 L9.75 16.4 Z"/><path d="M22.9 0 L19.3 0 L15.0 7.6 L18.6 7.6 Z"/><path d="M22.6 6.9 L19.0 6.9 L14.05 16.4 L17.65 16.4 Z"/></svg>
@@ -137,8 +150,8 @@ dialog .x{float:right;background:rgba(255,255,255,.1);border:0;color:#fff;border
     </div>
     <a class="pill" href="mailto:distrancar444@gmail.com?subject=Demande%20de%20devis" data-i="quote">Demander un devis</a>
   </div>
-  <div class="wrap content">
-    <span class="badge"><i>+</i><span data-i="badge">Basé en Gruyère, Suisse</span></span>
+  <div class="wrap content"><div class="hgrid"><div>
+    <span class="badge"><u></u><span data-i="badge">Disponible pour de nouveaux projets · Gruyère, Suisse</span></span>
     <h1 data-i="h1" data-html>Sites web et applications <em>sur mesure</em>, livrés vite.</h1>
     <p class="lead" data-i="lead">Je conçois et je construis des sites, des apps et des assistants IA pour les commerces et les indépendants de Suisse romande. Une seule personne, du premier croquis au suivi.</p>
     <div class="ctas">
@@ -150,6 +163,12 @@ dialog .x{float:right;background:rgba(255,255,255,.1);border:0;color:#fff;border
       <span><b>4</b><span data-i="st2">langues</span></span>
       <span><b>1</b><span data-i="st3">interlocuteur</span></span>
     </div>
+  </div>
+  <div class="stack" aria-hidden="true">
+    <div class="card c1"><img src="assets/naima-shot.jpg" alt=""><span>nAIma</span></div>
+    <div class="card c2"><img src="assets/vivea-shot.jpg" alt=""><span>Vivéa</span></div>
+    <div class="card c3"><img src="assets/realis-shot.jpg" alt=""><span>Realis</span></div>
+  </div></div>
   </div>
 </header>
 
@@ -192,9 +211,10 @@ dialog .x{float:right;background:rgba(255,255,255,.1);border:0;color:#fff;border
     <div class="kick rv" data-i="kS">Services</div>
     <h2 class="rv" data-i="hS">Ce que je fais pour vous</h2>
     <div class="svc">
-      <div class="s rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3 data-i="s1t">Sites web</h3><p data-i="s1p">Vitrines rapides, adaptées au téléphone, pensées pour être trouvées sur Google.</p></div>
+      <div class="s big rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3 data-i="s1t">Sites web</h3><p data-i="s1p">Vitrines rapides, belles sur téléphone, en plusieurs langues, avec vos vraies photos, pensées pour être trouvées sur Google.</p></div>
       <div class="s rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3 data-i="s2t">Applications</h3><p data-i="s2p">Apps web et mobiles, avec comptes, paiements et tableaux de bord.</p></div>
       <div class="s rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v4M8 7h8a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg></div><h3 data-i="s3t">Assistants IA</h3><p data-i="s3p">Standard vocal, chatbot et prise de rendez-vous automatique.</p></div>
+      <div class="s rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg></div><h3 data-i="s5t">Automatisations</h3><p data-i="s5p">Moins de tâches répétitives : e-mails, devis, rappels, tableaux.</p></div>
       <div class="s rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><h3 data-i="s4t">Suivi</h3><p data-i="s4p">Mises à jour, corrections et améliorations après la mise en ligne.</p></div>
     </div>
   </div>
@@ -205,9 +225,10 @@ dialog .x{float:right;background:rgba(255,255,255,.1);border:0;color:#fff;border
     <div class="kick rv" data-i="kM">Méthode</div>
     <h2 class="rv" data-i="hM">Comment on travaille</h2>
     <div class="steps">
-      <div class="st rv"><b>01</b><h3 data-i="m1t">Maquette</h3><p data-i="m1p">Vous voyez le résultat avant que je construise quoi que ce soit.</p></div>
-      <div class="st rv"><b>02</b><h3 data-i="m2t">Construction</h3><p data-i="m2p">Je construis, je teste sur téléphone et ordinateur, puis je mets en ligne.</p></div>
-      <div class="st rv"><b>03</b><h3 data-i="m3t">Suivi</h3><p data-i="m3p">Je reste disponible pour les changements et la maintenance.</p></div>
+      <div class="st rv"><b>01</b><h3 data-i="m0t">On en parle</h3><p data-i="m0p">Vos besoins, votre budget, vos délais.</p></div>
+      <div class="st rv"><b>02</b><h3 data-i="m1t">Maquette</h3><p data-i="m1p">Vous voyez le résultat avant que je construise quoi que ce soit.</p></div>
+      <div class="st rv"><b>03</b><h3 data-i="m2t">Construction</h3><p data-i="m2p">Je construis, je teste sur téléphone et ordinateur, puis je mets en ligne.</p></div>
+      <div class="st rv"><b>04</b><h3 data-i="m3t">Suivi</h3><p data-i="m3p">Je reste disponible pour les changements et la maintenance.</p></div>
     </div>
   </div>
 </section>
@@ -216,7 +237,7 @@ dialog .x{float:right;background:rgba(255,255,255,.1);border:0;color:#fff;border
   <div class="wrap">
     <div class="cta rv">
       <h2 data-i="hC">Un projet en tête ?</h2>
-      <p data-i="pC">Écrivez-moi : on en parle, et je vous montre une première maquette.</p>
+      <p data-i="pC">Écrivez-moi : on en parle, et je vous montre une première maquette. Réponse sous 24 h, en français, anglais, portugais ou espagnol.</p>
       <a class="btn b1" href="mailto:distrancar444@gmail.com?subject=Nouveau%20projet">distrancar444@gmail.com</a>
     </div>
     <footer>
@@ -235,25 +256,25 @@ dialog .x{float:right;background:rgba(255,255,255,.1);border:0;color:#fff;border
   <h3 data-i="l2">Hébergement</h3>
   <p data-i="l2p">GitHub Pages (GitHub, Inc., États-Unis).</p>
   <h3 data-i="l3">Données personnelles</h3>
-  <p data-i="l3p">Ce site n'a ni formulaire, ni compte, ni cookie de suivi. Il charge une police chez Google Fonts et une vidéo chez Amazon CloudFront : ces services voient votre adresse IP, comme pour toute page web. Si vous m'écrivez, j'utilise votre e-mail seulement pour vous répondre. Pour toute question ou demande de suppression : distrancar444@gmail.com.</p>
+  <p data-i="l3p">Ce site n'a ni formulaire, ni compte, ni cookie de suivi. Il charge une police chez Google Fonts : ce service voit votre adresse IP, comme pour toute page web. Si vous m'écrivez, j'utilise votre e-mail seulement pour vous répondre. Pour toute question ou demande de suppression : distrancar444@gmail.com.</p>
 </dialog>
 
 <script>
 (function(){
   var EN={navP:"Projects",navS:"Services",navM:"Method",navC:"Contact",quote:"Request a quote",
-    badge:"Based in Gruyère, Switzerland",h1:"Custom websites and apps, <em>built for you</em>, delivered fast.",
+    badge:"Available for new projects · Gruyère, Switzerland",h1:"Custom websites and apps, <em>built for you</em>, delivered fast.",
     lead:"I design and build websites, apps and AI assistants for shops and freelancers in French-speaking Switzerland. One person, from the first sketch to ongoing support.",
     cta1:"Start a project",cta2:"See my projects",st1:"apps built",st2:"languages",st3:"single contact",
     kP:"Projects",hP:"What I've built",tagN:"Live · SaaS",pN:"White-label AI voice receptionists, websites and chatbots for freelancers and agencies, in Switzerland and Europe.",
     tagV:"Coming soon · App",pV:"Swiss nature identification and safe-hiking app: plants, mushrooms, animals, SOS. In 4 languages.",goV:"Join the waitlist →",tagR:"Live · AI studio",pR:"AI creation studio: product photos, avatars, videos, voice-overs and music, all in one place.",
-    kS:"Services",hS:"What I do for you",s1t:"Websites",s1p:"Fast showcase sites, made for phones and built to be found on Google.",
+    kS:"Services",hS:"What I do for you",s1t:"Websites",s1p:"Fast showcase sites, great on phones, in several languages, with your real photos, built to be found on Google.",
     s2t:"Apps",s2p:"Web and mobile apps, with accounts, payments and dashboards.",s3t:"AI assistants",s3p:"Voice receptionist, chatbot and automatic appointment booking.",
-    s4t:"Support",s4p:"Updates, fixes and improvements after launch.",kM:"Method",hM:"How we work",
+    s5t:"Automations",s5p:"Fewer repetitive tasks: e-mails, quotes, reminders, spreadsheets.",s4t:"Support",s4p:"Updates, fixes and improvements after launch.",kM:"Method",hM:"How we work",m0t:"We talk",m0p:"Your needs, your budget, your timeline.",
     m1t:"Mockup",m1p:"You see the result before I build anything.",m2t:"Build",m2p:"I build, test on phone and desktop, then go live.",
-    m3t:"Support",m3p:"I stay available for changes and maintenance.",hC:"Got a project in mind?",pC:"Write to me: we talk it through, and I show you a first mockup.",
+    m3t:"Support",m3p:"I stay available for changes and maintenance.",hC:"Got a project in mind?",pC:"Write to me: we talk it through, and I show you a first mockup. Reply within 24 h, in French, English, Portuguese or Spanish.",
     ch:"Switzerland",ch2:"Switzerland",legal:"Legal notice and privacy",lt:"Legal notice and privacy",l1:"Publisher",l1b:"sole proprietorship",l2:"Hosting",
     l2p:"GitHub Pages (GitHub, Inc., United States).",l3:"Personal data",
-    l3p:"This site has no form, no account and no tracking cookie. It loads a font from Google Fonts and a video from Amazon CloudFront: these services see your IP address, as with any web page. If you write to me, I use your e-mail only to reply. For any question or deletion request: distrancar444@gmail.com."};
+    l3p:"This site has no form, no account and no tracking cookie. It loads a font from Google Fonts: this service sees your IP address, as with any web page. If you write to me, I use your e-mail only to reply. For any question or deletion request: distrancar444@gmail.com."};
   var els=document.querySelectorAll('[data-i]'),FR={};
   els.forEach(function(e){FR[e.dataset.i]=e.hasAttribute('data-html')?e.innerHTML:e.textContent;});
   function set(l){
@@ -277,8 +298,6 @@ dialog .x{float:right;background:rgba(255,255,255,.1);border:0;color:#fff;border
     rv.forEach(function(e){io.observe(e);});
   } else rv.forEach(function(e){e.classList.add('on');});
 
-  var v=document.querySelector('.hero video'),q=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)');
-  if(v&&q&&q.matches)v.removeAttribute('autoplay'),v.pause();
 })();
 </script>
 </body>
