@@ -446,6 +446,25 @@ a:focus-visible{outline:2px solid #9fe0ff;outline-offset:3px;border-radius:4px}
 /* ---------- 10. reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}}
+
+/* Projects overlay */
+.proj{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
+  background:rgba(2,6,15,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:24px;overflow:auto}
+.proj:target{display:flex}
+.proj .box{width:min(860px,100%);color:#fff;font-family:inherit}
+.proj h2{margin:0 0 6px;font-size:clamp(26px,4vw,40px);font-weight:600;letter-spacing:-.01em}
+.proj p.lead{margin:0 0 22px;color:rgba(255,255,255,.7);font-size:15px}
+.proj .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.proj .card{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:22px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;transition:background .2s,transform .2s}
+.proj .card:hover{background:rgba(255,255,255,.11);transform:translateY(-2px)}
+.proj .card img{width:64px;height:64px;border-radius:16px}
+.proj .card h3{margin:0;font-size:22px;font-weight:600}
+.proj .card .tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.12);width:max-content}
+.proj .card p{margin:0;color:rgba(255,255,255,.75);font-size:14.5px;line-height:1.5}
+.proj .card .go{margin-top:auto;font-size:14px;font-weight:600}
+.proj .close{position:fixed;top:18px;right:22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:26px;line-height:1}
 </style>
 </head>
 <body>
@@ -478,7 +497,7 @@ a:focus-visible{outline:2px solid #9fe0ff;outline-offset:3px;border-radius:4px}
   <div class="navpanel">
     <nav class="menu">
       <a href="mailto:distrancar444@gmail.com?subject=About%20DistranServices"><span id="about">About</span></a>
-      <a href="mailto:distrancar444@gmail.com?subject=Your%20projects"><span id="product">Projects</span></a>
+      <a href="#projects"><span id="product">Projects</span></a>
       <a href="mailto:distrancar444@gmail.com?subject=Your%20services"><span id="solutions">Services</span>
         <svg class="caret" viewBox="0 0 9 6" aria-hidden="true">
           <path d="M0.7 1.1 L4.5 4.6 L8.3 1.1"/></svg></a>
@@ -506,6 +525,29 @@ a:focus-visible{outline:2px solid #9fe0ff;outline-offset:3px;border-radius:4px}
   </ul>
   <span class="rule" aria-hidden="true"></span>
 </main>
+
+
+<section class="proj" id="projects" aria-label="Projects">
+  <a class="close" href="#" aria-label="Close">&times;</a>
+  <div class="box">
+    <h2>Projects</h2>
+    <p class="lead">Products designed, built and run by DistranServices.</p>
+    <div class="grid">
+      <a class="card" href="https://naima-ai.ch" target="_blank" rel="noopener">
+        <img src="assets/naima.png" alt="nAIma logo">
+        <h3>nAIma</h3><span class="tag">Live · SaaS</span>
+        <p>White-label AI voice receptionists, websites and chatbots for freelancers and agencies, in Switzerland and Europe.</p>
+        <span class="go">naima-ai.ch →</span>
+      </a>
+      <a class="card" href="https://vivea-7c40a286.base44.app/api/public-routes/bientot" target="_blank" rel="noopener">
+        <img src="assets/vivea.png" alt="Vivéa logo">
+        <h3>Vivéa</h3><span class="tag">Coming soon · App</span>
+        <p>Swiss nature identification and safe-hiking app: plants, mushrooms, animals, SOS and safe departure. In French, German, Italian and English.</p>
+        <span class="go">Join the waitlist →</span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <footer class="foot">
   <span id="foot1">Websites and apps, created by DistranServices.</span>
