@@ -57,10 +57,10 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#7cc4ff,#c9a7ff);-webki
 section{padding:100px 0}
 .kick{color:#7cc4ff;font-size:13px;letter-spacing:.16em;font-weight:600;text-transform:uppercase}
 h2{font-size:clamp(30px,4vw,44px);margin:10px 0 40px;letter-spacing:-.01em;font-weight:600}
-.projs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.projs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .pc{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0a1222;transition:transform .25s,border-color .25s}
 .pc:hover{transform:translateY(-4px);border-color:rgba(124,196,255,.45)}
-.pc .shot{height:300px;background-size:cover;background-position:top center}
+.pc .shot{height:230px;background-size:cover;background-position:top center}
 .pc .in{padding:26px;display:flex;flex-direction:column;flex:1}
 .pc .top{display:flex;gap:14px;align-items:center}
 .pc .top img{width:52px;height:52px;border-radius:14px}
@@ -99,7 +99,7 @@ dialog .x{float:right;background:rgba(255,255,255,.1);border:0;color:#fff;border
 .rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn,.pc{transition:none}html{scroll-behavior:auto}}
 
-@media (max-width:900px){.svc{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.svc{grid-template-columns:1fr 1fr}.projs{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){
   .wrap{padding:0 20px}
   .bar nav{display:none}
@@ -146,7 +146,7 @@ dialog .x{float:right;background:rgba(255,255,255,.1);border:0;color:#fff;border
       <a class="btn b2" href="#projets" data-i="cta2">Voir mes projets</a>
     </div>
     <div class="stats">
-      <span><b>2</b><span data-i="st1">apps créées</span></span>
+      <span><b>3</b><span data-i="st1">apps créées</span></span>
       <span><b>4</b><span data-i="st2">langues</span></span>
       <span><b>1</b><span data-i="st3">interlocuteur</span></span>
     </div>
@@ -173,6 +173,14 @@ dialog .x{float:right;background:rgba(255,255,255,.1);border:0;color:#fff;border
           <div class="top"><img src="assets/vivea.png" alt="" width="52" height="52"><div><h3>Vivéa</h3><span class="tag" data-i="tagV">Bientôt · App</span></div></div>
           <p data-i="pV">Identification de la nature et randonnée en sécurité en Suisse : plantes, champignons, animaux, SOS. En 4 langues.</p>
           <span class="go" data-i="goV">Liste d'attente →</span>
+        </div>
+      </a>
+      <a class="pc rv" href="https://realiscreator.lovable.app" target="_blank" rel="noopener">
+        <div class="shot" style="background-image:url(assets/realis-shot.jpg)" role="img" aria-label="Capture du site Realis"></div>
+        <div class="in">
+          <div class="top"><img src="assets/realis.png" alt="" width="52" height="52"><div><h3>Realis</h3><span class="tag" data-i="tagR">En ligne · Studio IA</span></div></div>
+          <p data-i="pR">Studio de création IA : photos produit, avatars, vidéos, voix off et musique, réunis au même endroit.</p>
+          <span class="go">realiscreator.lovable.app →</span>
         </div>
       </a>
     </div>
@@ -237,7 +245,7 @@ dialog .x{float:right;background:rgba(255,255,255,.1);border:0;color:#fff;border
     lead:"I design and build websites, apps and AI assistants for shops and freelancers in French-speaking Switzerland. One person, from the first sketch to ongoing support.",
     cta1:"Start a project",cta2:"See my projects",st1:"apps built",st2:"languages",st3:"single contact",
     kP:"Projects",hP:"What I've built",tagN:"Live · SaaS",pN:"White-label AI voice receptionists, websites and chatbots for freelancers and agencies, in Switzerland and Europe.",
-    tagV:"Coming soon · App",pV:"Swiss nature identification and safe-hiking app: plants, mushrooms, animals, SOS. In 4 languages.",goV:"Join the waitlist →",
+    tagV:"Coming soon · App",pV:"Swiss nature identification and safe-hiking app: plants, mushrooms, animals, SOS. In 4 languages.",goV:"Join the waitlist →",tagR:"Live · AI studio",pR:"AI creation studio: product photos, avatars, videos, voice-overs and music, all in one place.",
     kS:"Services",hS:"What I do for you",s1t:"Websites",s1p:"Fast showcase sites, made for phones and built to be found on Google.",
     s2t:"Apps",s2p:"Web and mobile apps, with accounts, payments and dashboards.",s3t:"AI assistants",s3p:"Voice receptionist, chatbot and automatic appointment booking.",
     s4t:"Support",s4p:"Updates, fixes and improvements after launch.",kM:"Method",hM:"How we work",
