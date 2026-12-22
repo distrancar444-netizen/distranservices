@@ -64,6 +64,30 @@ dialog{max-width:620px;width:calc(100% - 32px);background:var(--card);color:var(
 dialog::backdrop{background:rgba(0,0,0,.6)}dialog h2{font-size:22px}dialog h3{font-size:15px;margin:16px 0 4px}dialog p{font-size:13.5px;color:var(--mut);line-height:1.55}
 dialog .x{position:absolute;right:14px;top:10px;font-size:24px;color:var(--mut)}
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:20px}h1{font-size:36px}.g3,.contact{grid-template-columns:1fr}.navl{display:none}h2{font-size:27px}}
+
+/* ---- Niveau riche ---- */
+.tick{overflow:hidden;border-block:1px solid var(--line);background:linear-gradient(90deg,#14112e,#0c2420);padding:12px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tick div{display:flex;gap:34px;width:max-content;animation:tk 38s linear infinite;font-size:15px;color:#cfd5e2;white-space:nowrap}
+.tick div span:nth-child(odd){color:var(--b)}
+@keyframes tk{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.stat b{display:block;font-size:30px;letter-spacing:-.02em;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}.stat span{font-size:12.5px;color:var(--mut)}
+.quiz{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.qbar{display:flex;gap:6px;margin-bottom:18px}.qbar i{flex:1;height:4px;border-radius:9px;background:var(--line)}.qbar i.on{background:linear-gradient(90deg,var(--a),var(--b))}
+.qopt{display:grid;gap:10px;margin-top:16px}.qopt button{text-align:left;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;background:#0f131b;transition:.2s}.qopt button:hover{border-color:var(--a);transform:translateY(-2px)}
+.qres h3{font-size:24px;margin:6px 0 8px}.qres p{color:var(--mut);line-height:1.5}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:10px}.faq summary::after{content:"+";color:var(--b);font-size:20px;line-height:1}.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:10px;color:var(--mut);font-size:14px;line-height:1.55}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.proj{transition:transform .35s ease,box-shadow .35s ease}.proj:hover{transform:perspective(900px) rotateX(3deg) rotateY(-4deg) translateY(-4px);box-shadow:0 24px 50px #0008}
+.theme{border:1px solid var(--line);border-radius:99px;width:32px;height:32px;display:grid;place-items:center;font-size:14px}
+body.light{--bg:#f6f7fb;--card:#ffffff;--card2:#eef0f6;--line:#e2e5ee;--txt:#141821;--mut:#5c6577}
+body.light .tick{background:linear-gradient(90deg,#ece9ff,#dff7f2)}body.light .tick div{color:#3b4252}body.light form input,body.light form textarea,body.light .qopt button{background:#fff}
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;border-radius:18px;background:#141821ee;backdrop-filter:blur(10px);border:1px solid var(--line)}
+.dock a,.dock button{border-radius:13px;padding:10px 4px;font-size:12px;font-weight:600;text-align:center;color:#fff}.dock button{background:linear-gradient(90deg,var(--a),var(--b))}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dock{display:grid}}
+@media(prefers-reduced-motion:reduce){.tick div{animation:none}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -71,9 +95,7 @@ dialog .x{position:absolute;right:14px;top:10px;font-size:24px;color:var(--mut)}
 <nav>
   <a class="logo" href="#top" id="top">Distran<b>Services</b></a>
   <div class="navl"><a href="#services" data-i="navS">Services</a><a href="#realisations" data-i="navR">Réalisations</a><a href="#contact" data-i="navC">Contact</a></div>
-  <div class="langs" role="group" aria-label="Langue / Language">
-    <button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="pt" aria-pressed="false">PT</button><button type="button" data-l="es" aria-pressed="false">ES</button><button type="button" data-l="it" aria-pressed="false">IT</button><button type="button" data-l="de" aria-pressed="false">DE</button><button type="button" data-l="en" aria-pressed="false">EN</button>
-  </div>
+  <button type="button" class="theme" id="theme" aria-label="Mode clair / sombre">◐</button>
 </nav>
 
 <div class="hero">
@@ -94,9 +116,16 @@ dialog .x{position:absolute;right:14px;top:10px;font-size:24px;color:var(--mut)}
 </div>
 </div>
 
+<div class="tick" aria-hidden="true"><div><span>Français</span><span>Deutsch</span><span>Italiano</span><span>Português</span><span>Español</span><span>English</span><span>Nederlands</span><span>Polski</span><span>Svenska</span><span>Dansk</span><span>Norsk</span><span>Suomi</span><span>Čeština</span><span>Slovenčina</span><span>Română</span><span>Magyar</span><span>Ελληνικά</span><span>Български</span><span>Français</span><span>Deutsch</span><span>Italiano</span><span>Português</span><span>Español</span><span>English</span><span>Nederlands</span><span>Polski</span><span>Svenska</span><span>Dansk</span><span>Norsk</span><span>Suomi</span><span>Čeština</span><span>Slovenčina</span><span>Română</span><span>Magyar</span><span>Ελληνικά</span><span>Български</span></div></div>
+<div class="w"><div class="stats rv">
+  <div class="stat"><b>18</b><span data-i="st1">langues parlées par l’assistante</span></div>
+  <div class="stat"><b>24/7</b><span data-i="st2">réponses aux appels et messages</span></div>
+  <div class="stat"><b>0 CHF</b><span data-i="st3">pour l’aperçu de votre site</span></div>
+  <div class="stat"><b>3</b><span data-i="st4">produits que j’ai lancés</span></div>
+</div></div>
 <section id="services"><div class="w">
   <h2 data-i="hS">Ce que je fais pour vous</h2><p class="sub" data-i="subS">Des formules claires, un prix fixé ensemble après un aperçu gratuit.</p>
-  <div class="g3">
+  <div class="g3 rv">
     <div class="c"><div class="ic" aria-hidden="true">🌐</div><h4 data-i="s1t">Site vitrine</h4><p data-i="s1p">Une ou quelques pages, parfait sur téléphone, rapide, avec votre adresse, vos horaires et vos services. Votre domaine relié.</p><p class="price" data-i="pr1">Prix sur devis</p></div>
     <div class="c"><div class="ic" aria-hidden="true">🎙️</div><h4 data-i="s2t">Assistante IA</h4><p data-i="s2p">Répond au téléphone et sur votre site, prend les rendez-vous et vous envoie un résumé par SMS ou e-mail.</p><p class="price" data-i="pr2">Abonnement mensuel sur devis</p></div>
     <div class="c"><div class="ic" aria-hidden="true">⚡</div><h4><span data-i="s3t">Site + assistante</span><span class="tag" data-i="tag">Le plus demandé</span></h4><p data-i="s3p">Le pack complet : votre site et votre assistante, configurés ensemble dans votre langue.</p><p class="price" data-i="pr3">Prix sur devis · aperçu gratuit</p></div>
@@ -104,9 +133,13 @@ dialog .x{position:absolute;right:14px;top:10px;font-size:24px;color:var(--mut)}
   </div>
 </div></section>
 
+<section id="quiz"><div class="w">
+  <h2 data-i="hQ" style="text-align:center">Quelle formule est faite pour vous ?</h2><p class="sub" data-i="subQ" style="text-align:center">2 questions, 20 secondes.</p>
+  <div class="quiz rv" id="qz"></div>
+</div></section>
 <section id="realisations" style="padding-top:0"><div class="w">
   <h2 data-i="hR">Mes réalisations</h2><p class="sub" data-i="subR">Des produits que j’ai conçus et construits moi-même.</p>
-  <div class="g3">
+  <div class="g3 rv">
     <a class="c proj" href="https://naima-ai.ch/" target="_blank" rel="noopener"><img src="assets/naima-shot.jpg" alt="Capture de nAIma" loading="lazy"><div><h4>nAIma</h4><p data-i="rN">Standardistes IA en marque blanche pour agences : voix, chat et site web.</p></div></a>
     <div class="c proj"><img src="assets/vivea-shot.jpg" alt="Capture de Vivéa" loading="lazy"><div><h4>Vivéa</h4><p data-i="rV">App de reconnaissance de la nature et de randonnée en sécurité. Bientôt disponible.</p></div></div>
     <a class="c proj" href="https://realiscreator.lovable.app/" target="_blank" rel="noopener"><img src="assets/realis-shot.jpg" alt="Capture de Realis" loading="lazy"><div><h4>Realis</h4><p data-i="rR">Studio de création par IA : photos produit, avatars, vidéos et voix.</p></div></a>
@@ -121,13 +154,21 @@ dialog .x{position:absolute;right:14px;top:10px;font-size:24px;color:var(--mut)}
 
 <section style="padding-top:0"><div class="w">
   <h2 data-i="hM">Comment ça marche</h2><p class="sub" data-i="subM">À distance, sans vous déplacer.</p>
-  <div class="g3 steps">
+  <div class="g3 steps rv">
     <div class="c"><h4 data-i="m1t">On en parle</h4><p data-i="m1p">Un appel de 10 minutes, ou directement avec l’assistante.</p></div>
     <div class="c"><h4 data-i="m2t">Aperçu gratuit</h4><p data-i="m2p">Je vous envoie un aperçu de votre site et de votre assistante.</p></div>
     <div class="c"><h4 data-i="m3t">Mise en ligne</h4><p data-i="m3p">Vous validez, je mets en ligne et je m’occupe de la maintenance.</p></div>
   </div>
 </div></section>
 
+<section id="faq" style="padding-top:0"><div class="w faq">
+  <h2 data-i="hF">Questions fréquentes</h2><p class="sub" data-i="subF">Les réponses courtes aux questions qu’on me pose le plus.</p>
+  <details class="rv"><summary data-i="f1q">Combien ça coûte ?</summary><p data-i="f1a">Le prix dépend de votre besoin. Je vous envoie d’abord un aperçu gratuit de votre site et de votre assistante, puis un prix clair : vous décidez ensuite.</p></details>
+  <details class="rv"><summary data-i="f2q">Est-ce que je garde mon numéro de téléphone ?</summary><p data-i="f2a">Oui. Vos clients appellent votre numéro habituel ; un simple renvoi d’appel envoie à l’assistante les appels que vous ne pouvez pas prendre.</p></details>
+  <details class="rv"><summary data-i="f3q">Dans quelles langues l’assistante répond-elle ?</summary><p data-i="f3a">Dans la langue de votre client : français, allemand, italien, portugais, espagnol, anglais et 12 autres langues. Essayez-la en haut de la page.</p></details>
+  <details class="rv"><summary data-i="f4q">Qui s’occupe de la mise en ligne et des mises à jour ?</summary><p data-i="f4a">Moi. Je mets votre site en ligne, je relie votre nom de domaine et je m’occupe de la maintenance.</p></details>
+  <details class="rv"><summary data-i="f5q">Et mes données ?</summary><p data-i="f5a">Les conversations avec l’assistante sont traitées par nAIma pour répondre et fixer les rendez-vous, dans le respect de la nLPD et du RGPD. Les détails sont dans les mentions légales.</p></details>
+</div></section>
 <section id="contact" style="padding-top:0"><div class="w contact">
   <div>
     <h2 data-i="hC">Contact</h2><p class="sub" data-i="subC">Réponse sous 24 h, en français, portugais, espagnol, italien, allemand ou anglais.</p>
@@ -144,6 +185,7 @@ dialog .x{position:absolute;right:14px;top:10px;font-size:24px;color:var(--mut)}
 
 <div class="w"><footer><span>© 2026 DistranServices · Ruben Duarte · <span data-i="ei">Entreprise individuelle</span> · Riaz</span><button type="button" data-open="legal" data-i="legal">Mentions légales et confidentialité</button></footer></div>
 
+<nav class="dock" aria-label="Actions rapides"><button type="button" data-agent><span data-i="dk1">🎙️ Assistante</span></button><a href="#quiz" style="background:var(--card2)" data-i="dk2">✨ Ma formule</a><a href="#contact" style="background:var(--card2)" data-i="dk3">✉️ Écrire</a></nav>
 <dialog id="legal" aria-labelledby="lt">
   <button class="x" type="button" aria-label="Fermer / Close">×</button>
   <h2 id="lt" data-i="lt">Mentions légales et confidentialité</h2>
@@ -176,7 +218,7 @@ dialog .x{position:absolute;right:14px;top:10px;font-size:24px;color:var(--mut)}
       hC:"Contacto",subC:"Resposta em 24 h, em francês, português, espanhol, italiano, alemão ou inglês.",loc:"Gruyère, Suíça · trabalho à distância",fN:"Nome",fE:"E-mail ou telefone",fM:"O seu negócio e o que precisa",send:"Enviar",fNote:"A sua aplicação de e-mail abre com a mensagem pronta: nada é guardado neste site.",
       ei:"Empresa individual",ei2:"empresa individual",legal:"Aviso legal e privacidade",lt:"Aviso legal e privacidade",l1:"Editor",ch:"Suíça",l2:"Alojamento",l2p:"GitHub Pages (GitHub, Inc., Estados Unidos).",l3:"Dados pessoais",
       l3p:"Este site não tem contas nem cookies de rastreio. O formulário apenas abre a sua aplicação de e-mail. A assistente é fornecida pela nAIma (naima-ai.ch): quando fala ou escreve com ela, a conversa é tratada pela nAIma e pelos seus prestadores técnicos para lhe responder e marcar uma reunião. Para qualquer questão ou pedido de eliminação: distrancar444@gmail.com.",
-      l4:"Inteligência artificial",l4p:"A assistente é uma IA, não uma pessoa. Pode enganar-se: para um orçamento, a resposta final vem sempre de mim."},
+      l4:"Inteligência artificial",l4p:"A assistente é uma IA, não uma pessoa. Pode enganar-se: para um orçamento, a resposta final vem sempre de mim.",st1:"línguas faladas pela assistente",st2:"respostas a chamadas e mensagens",st3:"pela pré-visualização do seu site",st4:"produtos que lancei",hQ:"Que fórmula é a ideal para si?",subQ:"2 perguntas, 20 segundos.",hF:"Perguntas frequentes",subF:"Respostas curtas às perguntas que mais me fazem.",f1q:"Quanto custa?",f1a:"O preço depende da sua necessidade. Primeiro envio-lhe uma pré-visualização gratuita do seu site e da sua assistente, depois um preço claro: decide a seguir.",f2q:"Mantenho o meu número de telefone?",f2a:"Sim. Os seus clientes ligam para o número habitual; um simples reencaminhamento envia para a assistente as chamadas que não pode atender.",f3q:"Em que línguas responde a assistente?",f3a:"Na língua do seu cliente: francês, alemão, italiano, português, espanhol, inglês e mais 12 línguas. Experimente-a no topo da página.",f4q:"Quem trata da publicação e das atualizações?",f4a:"Eu. Publico o seu site, ligo o seu domínio e trato da manutenção.",f5q:"E os meus dados?",f5a:"As conversas com a assistente são tratadas pela nAIma para responder e marcar, no respeito da nLPD e do RGPD. Os detalhes estão nas informações legais.",dk1:"🎙️ Assistente",dk2:"✨ A minha fórmula",dk3:"✉️ Escrever"},
     es:{navS:"Servicios",navR:"Proyectos",navC:"Contacto",pill:"Nuestra asistente IA responde 24 h/24, pruébela",h1:"Su web <em>+ una asistente</em> que responde a sus clientes.",
       lead:"Webs sencillas y rápidas para negocios de la Suiza francófona, con una asistente IA que contesta las llamadas, responde a las preguntas y reserva las citas. En el idioma de sus clientes: francés, alemán, italiano, portugués, español, inglés y 12 idiomas más.",
       cta1:"Hablar con la asistente ahora",cta2:"Ver los proyectos",note:"Vista previa gratuita de su web antes de cualquier compromiso · Respuesta en 24 h",aT:"Asistente DistranServices",aS:"Con tecnología nAIma · en línea · 18 idiomas",
@@ -189,7 +231,7 @@ dialog .x{position:absolute;right:14px;top:10px;font-size:24px;color:var(--mut)}
       hC:"Contacto",subC:"Respuesta en 24 h, en francés, portugués, español, italiano, alemán o inglés.",loc:"Gruyère, Suiza · trabajo a distancia",fN:"Nombre",fE:"E-mail o teléfono",fM:"Su negocio y lo que necesita",send:"Enviar",fNote:"Su aplicación de correo se abre con el mensaje listo: nada se guarda en esta web.",
       ei:"Empresa individual",ei2:"empresa individual",legal:"Aviso legal y privacidad",lt:"Aviso legal y privacidad",l1:"Editor",ch:"Suiza",l2:"Alojamiento",l2p:"GitHub Pages (GitHub, Inc., Estados Unidos).",l3:"Datos personales",
       l3p:"Esta web no tiene cuentas ni cookies de seguimiento. El formulario solo abre su aplicación de correo. La asistente la proporciona nAIma (naima-ai.ch): cuando habla o escribe con ella, la conversación la tratan nAIma y sus proveedores técnicos para responderle y reservar una cita. Para cualquier pregunta o solicitud de eliminación: distrancar444@gmail.com.",
-      l4:"Inteligencia artificial",l4p:"La asistente es una IA, no una persona. Puede equivocarse: para un presupuesto, la respuesta final siempre viene de mí."},
+      l4:"Inteligencia artificial",l4p:"La asistente es una IA, no una persona. Puede equivocarse: para un presupuesto, la respuesta final siempre viene de mí.",st1:"idiomas que habla la asistente",st2:"respuestas a llamadas y mensajes",st3:"por la vista previa de su web",st4:"productos que he lanzado",hQ:"¿Qué fórmula es la suya?",subQ:"2 preguntas, 20 segundos.",hF:"Preguntas frecuentes",subF:"Respuestas breves a las preguntas que más me hacen.",f1q:"¿Cuánto cuesta?",f1a:"El precio depende de lo que necesite. Primero le envío una vista previa gratuita de su web y de su asistente, luego un precio claro: usted decide después.",f2q:"¿Conservo mi número de teléfono?",f2a:"Sí. Sus clientes llaman a su número de siempre; un simple desvío envía a la asistente las llamadas que usted no puede atender.",f3q:"¿En qué idiomas responde la asistente?",f3a:"En el idioma de su cliente: francés, alemán, italiano, portugués, español, inglés y 12 idiomas más. Pruébela arriba en la página.",f4q:"¿Quién se encarga de la publicación y las actualizaciones?",f4a:"Yo. Publico su web, conecto su dominio y me encargo del mantenimiento.",f5q:"¿Y mis datos?",f5a:"Las conversaciones con la asistente las trata nAIma para responder y reservar citas, respetando la nLPD y el RGPD. Los detalles están en el aviso legal.",dk1:"🎙️ Asistente",dk2:"✨ Mi fórmula",dk3:"✉️ Escribir"},
     it:{navS:"Servizi",navR:"Progetti",navC:"Contatto",pill:"La nostra assistente IA risponde 24 h su 24, provatela",h1:"Il vostro sito <em>+ un’assistente</em> che risponde ai vostri clienti.",
       lead:"Siti semplici e veloci per le attività della Svizzera romanda, con un’assistente IA che risponde alle chiamate e alle domande e fissa gli appuntamenti. Nella lingua dei vostri clienti: francese, tedesco, italiano, portoghese, spagnolo, inglese e altre 12 lingue.",
       cta1:"Parla subito con l’assistente",cta2:"Vedi i progetti",note:"Anteprima gratuita del vostro sito prima di ogni impegno · Risposta entro 24 h",aT:"Assistente DistranServices",aS:"Con tecnologia nAIma · online · 18 lingue",
@@ -202,7 +244,7 @@ dialog .x{position:absolute;right:14px;top:10px;font-size:24px;color:var(--mut)}
       hC:"Contatto",subC:"Risposta entro 24 h, in francese, portoghese, spagnolo, italiano, tedesco o inglese.",loc:"Gruyère, Svizzera · lavoro a distanza",fN:"Nome",fE:"E-mail o telefono",fM:"La vostra attività e il vostro bisogno",send:"Invia",fNote:"La vostra app e-mail si apre con il messaggio pronto: niente viene salvato su questo sito.",
       ei:"Ditta individuale",ei2:"ditta individuale",legal:"Note legali e privacy",lt:"Note legali e privacy",l1:"Editore",ch:"Svizzera",l2:"Hosting",l2p:"GitHub Pages (GitHub, Inc., Stati Uniti).",l3:"Dati personali",
       l3p:"Questo sito non ha account né cookie di tracciamento. Il modulo apre solo la vostra app e-mail. L’assistente è fornita da nAIma (naima-ai.ch): quando le parlate o le scrivete, la conversazione è trattata da nAIma e dai suoi fornitori tecnici per rispondervi e fissare un appuntamento. Per domande o richieste di cancellazione: distrancar444@gmail.com.",
-      l4:"Intelligenza artificiale",l4p:"L’assistente è un’IA, non una persona. Può sbagliare: per un preventivo, la risposta finale viene sempre da me."},
+      l4:"Intelligenza artificiale",l4p:"L’assistente è un’IA, non una persona. Può sbagliare: per un preventivo, la risposta finale viene sempre da me.",st1:"lingue parlate dall’assistente",st2:"risposte a chiamate e messaggi",st3:"per l’anteprima del vostro sito",st4:"prodotti che ho lanciato",hQ:"Quale formula fa per voi?",subQ:"2 domande, 20 secondi.",hF:"Domande frequenti",subF:"Risposte brevi alle domande che mi fanno più spesso.",f1q:"Quanto costa?",f1a:"Il prezzo dipende dalle vostre esigenze. Prima vi mando un’anteprima gratuita del sito e dell’assistente, poi un prezzo chiaro: decidete voi.",f2q:"Mantengo il mio numero di telefono?",f2a:"Sì. I clienti chiamano il vostro numero di sempre; un semplice inoltro manda all’assistente le chiamate a cui non potete rispondere.",f3q:"In quali lingue risponde l’assistente?",f3a:"Nella lingua del vostro cliente: francese, tedesco, italiano, portoghese, spagnolo, inglese e altre 12 lingue. Provatela in cima alla pagina.",f4q:"Chi si occupa della pubblicazione e degli aggiornamenti?",f4a:"Io. Metto online il vostro sito, collego il dominio e mi occupo della manutenzione.",f5q:"E i miei dati?",f5a:"Le conversazioni con l’assistente sono trattate da nAIma per rispondere e fissare gli appuntamenti, nel rispetto della nLPD e del GDPR. I dettagli sono nelle note legali.",dk1:"🎙️ Assistente",dk2:"✨ La mia formula",dk3:"✉️ Scrivere"},
     de:{navS:"Leistungen",navR:"Projekte",navC:"Kontakt",pill:"Unsere KI-Assistentin antwortet rund um die Uhr, testen Sie sie",h1:"Ihre Website <em>+ eine Assistentin</em>, die Ihren Kunden antwortet.",
       lead:"Einfache, schnelle Websites für Geschäfte in der Westschweiz, mit einer KI-Assistentin, die Anrufe entgegennimmt, Fragen beantwortet und Termine bucht. In der Sprache Ihrer Kunden: Französisch, Deutsch, Italienisch, Portugiesisch, Spanisch, Englisch und 12 weitere Sprachen.",
       cta1:"Jetzt mit der Assistentin sprechen",cta2:"Projekte ansehen",note:"Kostenlose Vorschau Ihrer Website vor jeder Verpflichtung · Antwort innert 24 h",aT:"Assistentin DistranServices",aS:"Mit nAIma · online · 18 Sprachen",
@@ -215,7 +257,7 @@ dialog .x{position:absolute;right:14px;top:10px;font-size:24px;color:var(--mut)}
       hC:"Kontakt",subC:"Antwort innert 24 h, auf Französisch, Portugiesisch, Spanisch, Italienisch, Deutsch oder Englisch.",loc:"Greyerz, Schweiz · Arbeit aus der Ferne",fN:"Name",fE:"E-Mail oder Telefon",fM:"Ihr Geschäft und Ihr Bedarf",send:"Senden",fNote:"Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht: Auf dieser Website wird nichts gespeichert.",
       ei:"Einzelunternehmen",ei2:"Einzelunternehmen",legal:"Impressum und Datenschutz",lt:"Impressum und Datenschutz",l1:"Herausgeber",ch:"Schweiz",l2:"Hosting",l2p:"GitHub Pages (GitHub, Inc., USA).",l3:"Personendaten",
       l3p:"Diese Website hat keine Konten und keine Tracking-Cookies. Das Formular öffnet nur Ihr E-Mail-Programm. Die Assistentin wird von nAIma (naima-ai.ch) bereitgestellt: Wenn Sie mit ihr sprechen oder schreiben, wird das Gespräch von nAIma und ihren technischen Dienstleistern bearbeitet, um Ihnen zu antworten und einen Termin zu buchen. Für Fragen oder Löschanfragen: distrancar444@gmail.com.",
-      l4:"Künstliche Intelligenz",l4p:"Die Assistentin ist eine KI, kein Mensch. Sie kann sich irren: Für eine Offerte kommt die verbindliche Antwort immer von mir."},
+      l4:"Künstliche Intelligenz",l4p:"Die Assistentin ist eine KI, kein Mensch. Sie kann sich irren: Für eine Offerte kommt die verbindliche Antwort immer von mir.",st1:"Sprachen spricht die Assistentin",st2:"Antworten auf Anrufe und Nachrichten",st3:"für die Vorschau Ihrer Website",st4:"Produkte, die ich lanciert habe",hQ:"Welches Paket passt zu Ihnen?",subQ:"2 Fragen, 20 Sekunden.",hF:"Häufige Fragen",subF:"Kurze Antworten auf die häufigsten Fragen.",f1q:"Was kostet das?",f1a:"Der Preis hängt von Ihrem Bedarf ab. Zuerst erhalten Sie eine kostenlose Vorschau Ihrer Website und Ihrer Assistentin, dann einen klaren Preis: Sie entscheiden danach.",f2q:"Behalte ich meine Telefonnummer?",f2a:"Ja. Ihre Kunden rufen Ihre gewohnte Nummer an; eine einfache Rufumleitung schickt die Anrufe, die Sie nicht annehmen können, an die Assistentin.",f3q:"In welchen Sprachen antwortet die Assistentin?",f3a:"In der Sprache Ihrer Kunden: Französisch, Deutsch, Italienisch, Portugiesisch, Spanisch, Englisch und 12 weitere Sprachen. Testen Sie sie oben auf der Seite.",f4q:"Wer kümmert sich um Aufschaltung und Updates?",f4a:"Ich. Ich schalte Ihre Website auf, verbinde Ihre Domain und übernehme die Wartung.",f5q:"Und meine Daten?",f5a:"Die Gespräche mit der Assistentin werden von nAIma verarbeitet, um zu antworten und Termine zu buchen, gemäss nDSG und DSGVO. Details im Impressum.",dk1:"🎙️ Assistentin",dk2:"✨ Mein Paket",dk3:"✉️ Schreiben"},
     en:{navS:"Services",navR:"Projects",navC:"Contact",pill:"Our AI assistant answers 24/7, try it",h1:"Your website <em>+ an assistant</em> that answers your customers.",
       lead:"Simple, fast websites for businesses in French-speaking Switzerland, with an AI assistant that answers calls and questions and books appointments. In your customers’ language: French, German, Italian, Portuguese, Spanish, English and 12 more languages.",
       cta1:"Talk to the assistant now",cta2:"See my projects",note:"Free preview of your website before any commitment · Reply within 24 h",aT:"DistranServices assistant",aS:"Powered by nAIma · online · 18 languages",
@@ -228,7 +270,7 @@ dialog .x{position:absolute;right:14px;top:10px;font-size:24px;color:var(--mut)}
       hC:"Contact",subC:"Reply within 24 h, in French, Portuguese, Spanish, Italian, German or English.",loc:"Gruyère, Switzerland · remote work",fN:"Name",fE:"E-mail or phone",fM:"Your business and what you need",send:"Send",fNote:"Your e-mail app opens with the message ready: nothing is stored on this site.",
       ei:"Sole proprietorship",ei2:"sole proprietorship",legal:"Legal notice and privacy",lt:"Legal notice and privacy",l1:"Publisher",ch:"Switzerland",l2:"Hosting",l2p:"GitHub Pages (GitHub, Inc., United States).",l3:"Personal data",
       l3p:"This site has no accounts and no tracking cookies. The form only opens your e-mail app. The assistant is provided by nAIma (naima-ai.ch): when you talk or write to it, the conversation is processed by nAIma and its technical providers to reply and book an appointment. For any question or deletion request: distrancar444@gmail.com.",
-      l4:"Artificial intelligence",l4p:"The assistant is an AI, not a person. It can make mistakes: for a quote, the final answer always comes from me."}
+      l4:"Artificial intelligence",l4p:"The assistant is an AI, not a person. It can make mistakes: for a quote, the final answer always comes from me.",st1:"languages spoken by the assistant",st2:"answers to calls and messages",st3:"for your website preview",st4:"products I have launched",hQ:"Which package is right for you?",subQ:"2 questions, 20 seconds.",hF:"Frequently asked questions",subF:"Short answers to the questions I get most.",f1q:"How much does it cost?",f1a:"It depends on what you need. I first send you a free preview of your website and assistant, then a clear price: you decide after that.",f2q:"Do I keep my phone number?",f2a:"Yes. Your customers call your usual number; a simple call forward sends the calls you can’t take to the assistant.",f3q:"Which languages does the assistant speak?",f3a:"Your customer’s language: French, German, Italian, Portuguese, Spanish, English and 12 more. Try it at the top of the page.",f4q:"Who handles going live and updates?",f4a:"I do. I put your website online, connect your domain and take care of maintenance.",f5q:"What about my data?",f5a:"Conversations with the assistant are processed by nAIma to reply and book appointments, in line with the Swiss FADP and the GDPR. Details are in the legal notice.",dk1:"🎙️ Assistant",dk2:"✨ My package",dk3:"✉️ Write"}
   };
 
   var els = document.querySelectorAll('[data-i]'), phs = document.querySelectorAll('[data-ph]'), FR = {};
@@ -242,14 +284,14 @@ dialog .x{position:absolute;right:14px;top:10px;font-size:24px;color:var(--mut)}
     els.forEach(function (e) { var v = d[e.dataset.i]; if (v == null) return; if (e.hasAttribute('data-html')) e.innerHTML = v; else e.textContent = v; });
     phs.forEach(function (e) { var v = d[e.dataset.ph]; if (v) { e.placeholder = v; e.setAttribute('aria-label', v); } });
     document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === cur); });
-    try { localStorage.setItem('ds_lang', cur); } catch (_) {}
     // Bloc lusophone : seulement pour un visiteur en portugais
     var lus = document.getElementById('lus'); if (lus) lus.hidden = cur !== 'pt';
   }
   document.querySelectorAll('.langs button').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.l); }); });
-  var saved = null; try { saved = localStorage.getItem('ds_lang'); } catch (_) {}
-  var nav = String(navigator.language || 'fr').slice(0, 2).toLowerCase();
-  set(saved || (T[nav] ? nav : 'fr'));
+  // Langue choisie automatiquement selon les réglages de l'appareil du visiteur (sans boutons)
+  var prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'fr']).map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
+  var nav = prefs.filter(function (l) { return l === 'fr' || T[l]; })[0] || 'en';
+  set(nav);
 
   // Formulaire : ouvre l'application e-mail avec le message prêt
   document.getElementById('cf').addEventListener('submit', function (e) {
@@ -281,6 +323,34 @@ dialog .x{position:absolute;right:14px;top:10px;font-size:24px;color:var(--mut)}
     });
   });
 
+
+  // ---- Niveau riche : quiz, apparition au défilement, mode clair ----
+  var QZ = {"fr": {"q1": "Avez-vous déjà un site internet ?", "yes": "Oui", "no": "Non", "q2": "Qu’est-ce qui vous fait perdre le plus de clients ?", "o1": "Les appels que je ne peux pas prendre", "o2": "On ne me trouve pas en ligne", "o3": "Il me faudrait un outil sur mesure", "rec": "Ma recommandation", "go": "Demander mon aperçu gratuit", "talk": "Parler à l’assistante", "again": "Recommencer", "pack": ["Site + assistante", "Le pack complet : un site qui vous fait trouver et une assistante qui répond quand vous ne pouvez pas."], "site": ["Site vitrine", "Un site rapide et clair, parfait sur téléphone, pour que vos clients vous trouvent. L’assistante peut s’ajouter quand vous voulez."], "asst": ["Assistante IA", "Vous gardez votre site : l’assistante répond au téléphone et sur votre site, 24 h/24, et prend les rendez-vous."], "app": ["Application sur mesure", "Un outil fait pour votre activité : réservations, clients, catalogue… On en parle pour définir le projet."]}, "pt": {"q1": "Já tem um site?", "yes": "Sim", "no": "Não", "q2": "O que lhe faz perder mais clientes?", "o1": "As chamadas que não consigo atender", "o2": "Não me encontram na internet", "o3": "Precisava de uma ferramenta à medida", "rec": "A minha recomendação", "go": "Pedir a minha pré-visualização gratuita", "talk": "Falar com a assistente", "again": "Recomeçar", "pack": ["Site + assistente", "O pacote completo: um site para ser encontrado e uma assistente que atende quando não pode."], "site": ["Site de apresentação", "Um site rápido e claro, perfeito no telemóvel, para os clientes o encontrarem. A assistente pode ser acrescentada quando quiser."], "asst": ["Assistente IA", "Mantém o seu site: a assistente atende o telefone e o site, 24 h/24, e faz as marcações."], "app": ["Aplicação à medida", "Uma ferramenta feita para a sua atividade: marcações, clientes, catálogo… Falamos para definir o projeto."]}, "es": {"q1": "¿Ya tiene una web?", "yes": "Sí", "no": "No", "q2": "¿Qué le hace perder más clientes?", "o1": "Las llamadas que no puedo atender", "o2": "No me encuentran en internet", "o3": "Necesitaría una herramienta a medida", "rec": "Mi recomendación", "go": "Pedir mi vista previa gratuita", "talk": "Hablar con la asistente", "again": "Empezar de nuevo", "pack": ["Web + asistente", "El pack completo: una web para que le encuentren y una asistente que contesta cuando usted no puede."], "site": ["Web de presentación", "Una web rápida y clara, perfecta en el móvil, para que sus clientes le encuentren. La asistente se puede añadir cuando quiera."], "asst": ["Asistente IA", "Conserva su web: la asistente contesta el teléfono y su web, 24 h/24, y reserva las citas."], "app": ["Aplicación a medida", "Una herramienta hecha para su negocio: reservas, clientes, catálogo… Hablamos para definir el proyecto."]}, "it": {"q1": "Avete già un sito internet?", "yes": "Sì", "no": "No", "q2": "Cosa vi fa perdere più clienti?", "o1": "Le chiamate a cui non posso rispondere", "o2": "Non mi trovano online", "o3": "Mi servirebbe uno strumento su misura", "rec": "Il mio consiglio", "go": "Chiedere la mia anteprima gratuita", "talk": "Parla con l’assistente", "again": "Ricominciare", "pack": ["Sito + assistente", "Il pacchetto completo: un sito per farvi trovare e un’assistente che risponde quando non potete."], "site": ["Sito vetrina", "Un sito veloce e chiaro, perfetto sul telefono, perché i clienti vi trovino. L’assistente si può aggiungere quando volete."], "asst": ["Assistente IA", "Tenete il vostro sito: l’assistente risponde al telefono e sul sito, 24 ore su 24, e fissa gli appuntamenti."], "app": ["Applicazione su misura", "Uno strumento fatto per la vostra attività: prenotazioni, clienti, catalogo… Ne parliamo per definire il progetto."]}, "de": {"q1": "Haben Sie schon eine Website?", "yes": "Ja", "no": "Nein", "q2": "Was kostet Sie am meisten Kunden?", "o1": "Anrufe, die ich nicht annehmen kann", "o2": "Man findet mich online nicht", "o3": "Ich bräuchte ein Tool nach Mass", "rec": "Meine Empfehlung", "go": "Kostenlose Vorschau anfragen", "talk": "Mit der Assistentin sprechen", "again": "Neu starten", "pack": ["Website + Assistentin", "Das Komplettpaket: eine Website, über die man Sie findet, und eine Assistentin, die antwortet, wenn Sie nicht können."], "site": ["Website", "Eine schnelle, klare Website, perfekt auf dem Handy, damit Kunden Sie finden. Die Assistentin lässt sich jederzeit ergänzen."], "asst": ["KI-Assistentin", "Sie behalten Ihre Website: Die Assistentin nimmt Anrufe und Website-Anfragen rund um die Uhr entgegen und bucht Termine."], "app": ["App nach Mass", "Ein Tool für Ihr Geschäft: Buchungen, Kunden, Katalog… Wir besprechen das Projekt gemeinsam."]}, "en": {"q1": "Do you already have a website?", "yes": "Yes", "no": "No", "q2": "What loses you the most customers?", "o1": "Calls I can’t take", "o2": "People can’t find me online", "o3": "I need a custom tool", "rec": "My recommendation", "go": "Ask for my free preview", "talk": "Talk to the assistant", "again": "Start again", "pack": ["Website + assistant", "The full package: a website that gets you found and an assistant that answers when you can’t."], "site": ["Showcase website", "A fast, clear website, perfect on phones, so customers find you. The assistant can be added whenever you like."], "asst": ["AI assistant", "Keep your website: the assistant answers the phone and your site 24/7 and books appointments."], "app": ["Custom app", "A tool built for your business: bookings, customers, catalogue… We talk it through to define the project."]}};
+  var qa = {};
+  function quiz(step) {
+    var q = QZ[cur] || QZ.fr, box = document.getElementById('qz'); if (!box) return;
+    var bar = '<div class="qbar"><i class="' + (step >= 1 ? 'on' : '') + '"></i><i class="' + (step >= 2 ? 'on' : '') + '"></i></div>';
+    if (step === 1 || step === 2) {
+      var opts = step === 1 ? [['yes', q.yes], ['no', q.no]] : [['calls', q.o1], ['found', q.o2], ['tool', q.o3]];
+      box.innerHTML = bar + '<h3 style="font-size:20px">' + (step === 1 ? q.q1 : q.q2) + '</h3><div class="qopt">' + opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+      box.querySelectorAll('[data-v]').forEach(function (b) { b.addEventListener('click', function () { qa[step] = b.dataset.v; quiz(step + 1); }); });
+      return;
+    }
+    var key = qa[2] === 'tool' ? 'app' : qa[2] === 'calls' ? (qa[1] === 'yes' ? 'asst' : 'pack') : (qa[1] === 'no' ? 'site' : 'pack');
+    var r = q[key];
+    box.innerHTML = bar + '<div class="qres"><span style="font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--b)">' + q.rec + '</span><h3>' + r[0] + '</h3><p>' + r[1] + '</p><div class="cta"><a class="btn p" href="#contact">' + q.go + '</a><button type="button" class="btn" data-agent-q>' + q.talk + '</button><button type="button" class="btn" data-again style="border:0;color:var(--mut)">' + q.again + '</button></div></div>';
+    box.querySelector('[data-again]').addEventListener('click', function () { qa = {}; quiz(1); });
+    box.querySelector('[data-agent-q]').addEventListener('click', function () { var w = document.getElementById('voxagence-widget'); var bt = w && w.querySelector('button'); if (bt) bt.click(); else location.href = '#contact'; });
+  }
+  quiz(1);
+  document.querySelectorAll('.langs button').forEach(function (b) { b.addEventListener('click', function () { qa = {}; quiz(1); }); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+  } else document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
+  var th = document.getElementById('theme');
+  try { if (localStorage.getItem('ds_theme') === 'light') document.body.classList.add('light'); } catch (_) {}
+  th.addEventListener('click', function () { var l = document.body.classList.toggle('light'); try { localStorage.setItem('ds_theme', l ? 'light' : 'dark'); } catch (_) {} });
   var dl = document.getElementById('legal');
   document.querySelector('[data-open=legal]').addEventListener('click', function () { dl.showModal(); });
   dl.querySelector('.x').addEventListener('click', function () { dl.close(); });
