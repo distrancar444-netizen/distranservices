@@ -116,7 +116,7 @@ dialog .x{position:absolute;right:14px;top:10px;font-size:24px;color:var(--mut)}
 <section style="padding-top:0"><div class="w">
   <h2 data-i="hW">Pour qui ?</h2><p class="sub" data-i="subW">Les commerces qui ratent des appels ou n’ont pas encore de site.</p>
   <div class="sect"><span data-i="c1">💅 Ongleries</span><span data-i="c2">👁️ Extensions de cils</span><span data-i="c3">✂️ Coiffeurs & barbiers</span><span data-i="c4">🚗 Garages</span><span data-i="c5">🍽️ Restaurants</span><span data-i="c6">🧽 Nettoyage</span><span data-i="c7">🔧 Plombiers</span><span data-i="c8">🏗️ Bâtiment</span></div>
-  <div class="lus"><span aria-hidden="true">🇵🇹</span> <b>Falamos português.</b> <span data-i="lus">Entreprises lusophones en Suisse : je vous réponds et je configure votre assistante dans votre langue.</span></div>
+  <div class="lus" id="lus" hidden><span aria-hidden="true">🇵🇹</span> <b>Falamos português.</b> <span data-i="lus">Entreprises lusophones en Suisse : je vous réponds et je configure votre assistante dans votre langue.</span></div>
 </div></section>
 
 <section style="padding-top:0"><div class="w">
@@ -243,6 +243,8 @@ dialog .x{position:absolute;right:14px;top:10px;font-size:24px;color:var(--mut)}
     phs.forEach(function (e) { var v = d[e.dataset.ph]; if (v) { e.placeholder = v; e.setAttribute('aria-label', v); } });
     document.querySelectorAll('.langs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === cur); });
     try { localStorage.setItem('ds_lang', cur); } catch (_) {}
+    // Bloc lusophone : seulement pour un visiteur en portugais
+    var lus = document.getElementById('lus'); if (lus) lus.hidden = cur !== 'pt';
   }
   document.querySelectorAll('.langs button').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.l); }); });
   var saved = null; try { saved = localStorage.getItem('ds_lang'); } catch (_) {}
